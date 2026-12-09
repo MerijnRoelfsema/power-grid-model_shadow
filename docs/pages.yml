@@ -1,0 +1,124 @@
+pages:
+- path: README.md
+  title: Power Grid Model
+  page_type: standalone
+  purpose: 'Repository landing README introducing Power Grid Model. Sections in order: Installation (Install
+    from PyPI, Install from Conda, Build and install from Source), Examples, License, Licenses third-party
+    libraries, Contributing, Citations, Contact. Keep install commands current. Link to the build guide
+    (docs/advanced_documentation/build-guide.md) and example notebooks instead of repeating them. License,
+    citation and contact text must stay unchanged.'
+- path: docs/quickstart.md
+  title: Quick Start
+  page_type: sub_page
+  purpose: 'Quick start tutorial for the Python API. Sections in order: Input Data, Instantiate Model,
+    Power Flow Calculation, Validation, Batch Data, Power Grid Model Command Line Interface (CLI). Keep
+    code snippets in line with the current API. Link to the Power Flow Example notebook, the data validator
+    page, the Python API reference and the CLI reference instead of repeating them.'
+- path: docs/user_manual/calculations.md
+  title: Calculations
+  page_type: sub_page
+  purpose: User manual for calculations. Explains calculation types (power flow, regulated power flow,
+    state estimation with observability conditions, short circuit), common calculation topics (symmetric
+    vs asymmetric, floating grid handling), power flow algorithms with a quick decision guide, and regulated
+    power flow with automatic tap changing, in the order of the existing headings. Link to the algorithm
+    detail pages in docs/algorithms and to components.md instead of repeating the maths.
+- path: docs/user_manual/components.md
+  title: Components
+  page_type: sub_page
+  purpose: 'Reference of all component types and their attributes: Base, Node, Edge, Link, Branch and
+    the others under the existing headings, each with Input, Steady state output and Short circuit output
+    where they apply, plus electric model notes such as handling infinite admittances. Keep the existing
+    heading hierarchy and attribute tables, and update attributes, enums and defaults when components
+    change. Link to data-model.md for the type hierarchy.'
+- path: docs/user_manual/data-model.md
+  title: Component Type Hierarchy and Graph Data Model
+  page_type: sub_page
+  purpose: 'Explains the component type hierarchy and the graph data model. Sections: Symmetry of Components
+    and Calculation, Reference Direction. Link to components.md for attribute details.'
+- path: docs/user_manual/data-validator.md
+  title: Data Validator
+  page_type: sub_page
+  purpose: 'Explains the input data validator. Sections in order: Validation Errors, Validation functions,
+    Manual validation, Assertions, Utilities. Link to the Validation Examples notebook and the Python
+    API reference (validation) instead of repeating them.'
+- path: docs/user_manual/dataset-terminology.md
+  title: Dataset Terminology
+  page_type: sub_page
+  purpose: 'Defines dataset terms: Buffer Type (row-based, columnar), Buffer Representation (dense, sparse),
+    Component Dataset Independency (independent, dependent), Component Data Uniformity (uniform, non-uniform),
+    Serialization Representation (compact list, named map) and the remaining existing headings, in that
+    order. Link to serialization.md and native-data-interface.md.'
+- path: docs/user_manual/model-validation.md
+  title: Model validation
+  page_type: sub_page
+  purpose: 'Describes how calculation results are validated against reference tools: minimal pandapower
+    test cases per component (Node, Line, Transformer, Shunt, Source, symmetrical and asymmetrical loads
+    and generators), the distribution and transmission network cases, and the Vision validation cases,
+    in the order of the existing headings. Update it only when validation cases are added or changed.'
+- path: docs/user_manual/non-native-components.md
+  title: Grid Component Modeling
+  page_type: sub_page
+  purpose: 'Explains how to model grid components that are not native: Ideal transformer, Grounding transformer,
+    Phase-shifting transformer (including the mapping from CGMES / ENTSO-E PST models), Choke coil, Cable,
+    Ideal source. Link to components.md and the Generic Branch Example notebook.'
+- path: docs/user_manual/performance-guide.md
+  title: Guidelines for performance enhancement
+  page_type: sub_page
+  purpose: 'Guidelines for performance. Sections in order: Scalability, Data validity, Data format, Input/update
+    data volume, Output data volume, Database integration, Batch calculations (Topology caching, Batch
+    data set, Multi-dimensional batch calculations, Parallel computing, Matrix prefactorization). Link
+    to dataset-terminology.md and the multi-dimensional batch notebook.'
+- path: docs/user_manual/serialization.md
+  title: Serialization
+  page_type: sub_page
+  purpose: 'Specifies the serialization formats: the serialization format overview and the JSON serialization
+    format specification with schema sections for root, attributes, components, datasets (single, batch,
+    component, dense and sparse data objects) and attribute values, plus the remaining existing headings
+    in order. Keep the schema definitions in line with the current serializer. Link to the Serialization
+    Example notebook.'
+- path: docs/advanced_documentation/build-guide.md
+  title: Build Guide
+  page_type: sub_page
+  purpose: 'Guide to building from source. Sections in order: Build Requirements (Architecture Support,
+    Compiler Support for Linux/Windows/macOS, Build System for CMake Project), Build Dependencies (C++,
+    Python), Build Python Package, Build CMake Project (User build, Developer build), Build Script for
+    Linux/macOS and the remaining existing headings. Keep compiler versions, dependencies and CMake presets
+    in line with CMakePresets.json and pyproject.toml.'
+- path: docs/advanced_documentation/c-api.md
+  title: Use Power Grid Model through C API
+  page_type: sub_page
+  purpose: 'Explains how to use the C API. Sections in order: Finding and linking the package, Opaque
+    struct/pointer, Handle, Logging, Calculation options, Buffers and attributes (Component buffers, layout
+    example, create and destroy buffer, set and get attribute, Set NaN function, Backwards compatibility,
+    Attribute buffers), Dataset views, Known limitations and the remaining existing heading. Link to the
+    C API reference instead of repeating function signatures.'
+- path: docs/advanced_documentation/core-design.md
+  title: Design of the Power Grid Model core
+  page_type: sub_page
+  purpose: 'Describes the C++ core design. Sections: Calculation logic and data flow, Detailed Power Grid
+    Model core design. Update when the core architecture changes. Link to high-level-design.md.'
+- path: docs/advanced_documentation/high-level-design.md
+  title: High-level design
+  page_type: sub_page
+  purpose: 'Describes the high-level architecture. Sections in order: Layers of abstraction, Existing
+    library interfaces, Creating a custom library or interface, Hosting a custom library or interface,
+    Contributing a custom library or interface. Link to core-design.md, python-wrapper-design.md and c-api.md.'
+- path: docs/advanced_documentation/native-data-interface.md
+  title: Native Data Interface
+  page_type: sub_page
+  purpose: 'Explains the native Python data interface. Sections in order: Structured Array, Columnar data
+    format, Creating Dataset, Basic Data Types, Enumerations, Meta-data Helper Module. Link to dataset-terminology.md
+    and the Python API reference.'
+- path: docs/advanced_documentation/python-wrapper-design.md
+  title: Design of the Python Wrapper Package
+  page_type: sub_page
+  purpose: 'Describes the Python wrapper package design. Sections: Class Graph Diagram, Package Graph
+    Diagram. Keep the diagrams in line with the current package modules and classes.'
+- path: docs/advanced_documentation/terminology.md
+  title: Advanced terminology
+  page_type: sub_page
+  purpose: 'Defines advanced terms. Sections in order: Conventions (Slack bus (PGM internal)), Programming
+    terminology, Bug categories (security vulnerability, incorrect or nonsensical results, undefined behavior,
+    incorrect exceptions, incorrect/outdated documentation), Bad input (unsupported, incorrect, unreasonable),
+    Experimental features and the remaining existing headings. Keep the definitions stable and only edit
+    them when the project''s policy changes.'
