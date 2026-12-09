@@ -678,6 +678,7 @@ The impedance is specified by convention as short circuit power.
 | `z01_ratio`   | `double`  | -                | zero-sequence to positive sequence impedance ratio |    &#10060; default `1.0`    | &#10004; |    `> 0`     |
 
 For an ideal source, set `sk` to `inf`. Internally, the ideal source is represented by a sufficiently large finite short circuit power (`sk = 1e50 VA`) to avoid numerical issues.
+This limit of `1e50 VA` is implementation-defined.
 
 #### Electric Model
 
@@ -1152,6 +1153,11 @@ If any of the faults in any of the scenarios within a batch are not `three_phase
 
 A `fault` has no steady state output.
 
+```{warning}
+Requesting `fault` output in `sym_output` and `asym_output` datasets is deprecated and will be removed in
+power-grid-model v2.
+```
+
 #### Short circuit output
 
 | name        | data type         | unit       | description   |
@@ -1247,6 +1253,11 @@ Typical real-world power grids already satisfy these requirements and they shoul
 #### Short circuit output
 
 A `transformer_tap_regulator` has no short circuit output.
+
+```{warning}
+Requesting `transformer_tap_regulator` output in `sc_output` datasets is deprecated and will be removed in
+power-grid-model v2.
+```
 
 #### Electric Model
 
@@ -1361,6 +1372,11 @@ only whether a reactive-power limit was reached.
 #### Short circuit output
 
 A `voltage_regulator` has no short circuit output.
+
+```{warning}
+Requesting `voltage_regulator` output in `sc_output` datasets is deprecated and will be removed in
+power-grid-model v2.
+```
 
 #### Electric Model
 

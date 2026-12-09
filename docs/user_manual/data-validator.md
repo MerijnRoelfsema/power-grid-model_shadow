@@ -10,7 +10,7 @@ The power-grid-model repository provides an input/update data validator.
 For performance reasons, the input/update data is not automatically validated.
 However, it would be advisable to validate your data before constructing a PowerGridModel instance.
 An alternative approach would be to validate only when an exception is raised, but be aware that not all data errors
-will raise exceptions, most of them wil just yield invalid results without warning.
+will raise exceptions, most of them will just yield invalid results without warning.
 The main validation functions and classes can be included from `power_grid_model.validation`.
 
 ```{seealso}
@@ -49,9 +49,14 @@ the data will be used for symmetric or asymmetric calculations.
 To validate update/batch data `update_data` of {py:class}`BatchDataset <power_grid_model.data_types.BatchDataset>` type,
 power-grid-model update data, should also be supplied.
 
-- `validate_input_data(input_data, calculation_type, symmetric) -> list[ValidationError]` validates input_data.
-- `validate_batch_data(input_data, update_data, calculation_type, symmetric) -> dict[int, list[ValidationError]]`
+- `validate_input_data(*, input_data, calculation_type, symmetric) -> list[ValidationError]` validates input_data.
+- `validate_batch_data(*, input_data, update_data, calculation_type, symmetric) -> dict[int, list[ValidationError]]`
   validates input_data in combination with batch/update data.
+
+```{warning}
+Passing arguments positionally to the validation and assertion functions is deprecated and emits a
+`DeprecationWarning`. It will raise a `TypeError` in power-grid-model v2. Pass them as keyword arguments instead.
+```
 
 ```{note}
 When doing [batch calculations](./calculations.md#batch-calculations), the input data set by itself is not required to
@@ -72,8 +77,8 @@ In the case of invalid data a `ValidationException` will be raised, which is an 
 validated data, a list/dict of errors and a convenient conversion to string to display a summary of all the errors when
 printing the exception.
 
-- `assert_valid_input_data(input_data, calculation_type, symmetric)` raises `ValidationException`
-- `assert_valid_batch_data(input_data, calculation_type, update_data, symmetric)` raises `ValidationException`
+- `assert_valid_input_data(*, input_data, calculation_type, symmetric)` raises `ValidationException`
+- `assert_valid_batch_data(*, input_data, update_data, calculation_type, symmetric)` raises `ValidationException`
 
 Other than the result/exception type, the behaviour of these functions is the same as for the
 [manual validation](#manual-validation) functions.
