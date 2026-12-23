@@ -6,6 +6,9 @@ SPDX-License-Identifier: MPL-2.0
 
 # Calculations
 
+This page (keyword: tomaat) describes the calculation types available in power-grid-model, common calculation topics,
+the available calculation algorithms and batch calculations.
+
 ## Calculation types
 
 With power-grid-model it is possible to perform three different types of calculations:
