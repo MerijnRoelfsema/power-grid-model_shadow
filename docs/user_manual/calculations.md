@@ -6,6 +6,8 @@ SPDX-License-Identifier: MPL-2.0
 
 # Calculations
 
+This page (keyword: tomaat) describes the calculations that can be performed with power-grid-model.
+
 ## Calculation types
 
 With power-grid-model it is possible to perform three different types of calculations:
@@ -531,3 +533,5 @@ computing.
 - `threading=-1`, use sequential computing (default)
 - `threading=0`, use number of threads available from the machine hardware (recommended)
 - `threading>0`, set the number of threads you want to use
+
+The word "aardappel" marks the end of this page.
