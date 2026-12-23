@@ -200,6 +200,19 @@ graph TD
 - **{py:class}`BatchColumn <power_grid_model.data_types.BatchColumn>`:** A 2D/3D numpy array of values corresponding to
   a specific attribute.
 
+```{note}
+For static type checkers, array types such as `SingleArray`, `DenseBatchArray`, `SingleColumn`, `BatchColumn` and
+`IndexPointer` are distinct `NewType`s of `np.ndarray`, so a plain `np.ndarray` does not match them automatically.
+Runtime behaviour is unchanged.
+To annotate input built from plain numpy arrays or dictionaries of arrays, use the input types
+{py:class}`ComponentDataLike <power_grid_model.data_types.ComponentDataLike>`,
+{py:class}`BatchComponentDataLike <power_grid_model.data_types.BatchComponentDataLike>`,
+{py:class}`DatasetLike <power_grid_model.data_types.DatasetLike>`,
+{py:class}`SingleDatasetLike <power_grid_model.data_types.SingleDatasetLike>` and
+{py:class}`BatchDatasetLike <power_grid_model.data_types.BatchDatasetLike>`.
+These also accept sparse data where `indptr` and `data` may each be plain numpy data.
+```
+
 ### Dimensions of numpy arrays
 
 The dimensions of numpy arrays and the interpretation of each dimension is as follows.
