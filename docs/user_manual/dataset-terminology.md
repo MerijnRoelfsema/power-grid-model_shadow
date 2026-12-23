@@ -200,6 +200,18 @@ graph TD
 - **{py:class}`BatchColumn <power_grid_model.data_types.BatchColumn>`:** A 2D/3D numpy array of values corresponding to
   a specific attribute.
 
+For input to public functions, there are also matching input types that accept plain, unlabelled numpy data:
+
+- **{py:class}`ComponentDataLike <power_grid_model.data_types.ComponentDataLike>`:** Input type for functions that
+  take **ComponentData**. Besides labelled component data, it accepts a plain numpy array, a dictionary of plain numpy
+  columns, or a sparse dictionary whose `indptr` and `data` may each be plain numpy data.
+- **{py:class}`BatchComponentDataLike <power_grid_model.data_types.BatchComponentDataLike>`:** The same, for functions
+  that take **BatchComponentData**.
+- **{py:class}`SingleDatasetLike <power_grid_model.data_types.SingleDatasetLike>`,
+  {py:class}`BatchDatasetLike <power_grid_model.data_types.BatchDatasetLike>` and
+  {py:class}`DatasetLike <power_grid_model.data_types.DatasetLike>`:** Input types for functions that take a
+  `SingleDataset`, `BatchDataset` or `Dataset`. Any mapping from component types (or their names) to such data works.
+
 ### Dimensions of numpy arrays
 
 The dimensions of numpy arrays and the interpretation of each dimension is as follows.
