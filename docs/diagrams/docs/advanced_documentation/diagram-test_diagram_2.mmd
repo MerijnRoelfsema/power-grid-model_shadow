@@ -1,0 +1,6 @@
+graph LR
+    A[(Input Data)] -->|construct model| B[Grid Components]:::secondary
+    B -->|calculate| C[Topology Construction]
+    C --> D[Ybus Construction]
+    D --> E[Math Solver]:::primary
+    E -->|extract results| F[(Component Output Data)]:::accent

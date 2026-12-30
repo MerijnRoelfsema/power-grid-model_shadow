@@ -1,0 +1,18 @@
+graph TD
+    subgraph PY[Python library power_grid_model]
+        A[Datasets and validation]
+        subgraph CW[Core wrapper _core]
+            B[Memory and type conversion]:::secondary
+            C[Exposition-only module]:::accent
+        end
+    end
+    subgraph CAPI[C API power_grid_model_c]
+        D[Model and dataset handles]:::secondary
+        subgraph CPP[C++ core]
+            E[MainModel]:::primary
+        end
+    end
+    A --> B
+    B --> C
+    C -->|loads| D
+    D -->|wraps| E
