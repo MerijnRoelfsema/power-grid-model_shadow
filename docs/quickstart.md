@@ -36,6 +36,19 @@ The function should be imported and called by a user by running following comman
 self_test()
 ```
 
+<!-- pipeline-diagram: b6d98917 -->
+
+```{mermaid}
+graph LR
+    A[Component Arrays]:::secondary --> B[Input Dataset]
+    B --> C[Validate Input Data]:::accent
+    C -->|valid| D[PowerGridModel]:::primary
+    C -->|errors| E[Validation Errors]
+    D --> F[Calculate Power Flow]:::primary
+    F --> G[Output Dataset]:::secondary
+    G --> H[Node and Line Results]
+```
+
 ## Input Data
 
 The library uses dictionaries of
