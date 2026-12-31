@@ -295,7 +295,9 @@ At the moment, the following power flow algorithms are implemented.
 | [Linear current](../algorithms/pf-algorithms.md#linear-current-power-flow)       | Much Faster                       | Approximate                       | Single iteration    | Large number of calculations                                            | {py:class}`CalculationMethod.linear_current <power_grid_model.enum.CalculationMethod.linear_current>`      |
 
 ```{note}
-By default, the [Newton-Raphson](../algorithms/pf-algorithms.md#newton-raphson-power-flow) method is used.
+By default, the Iterative current method is used.
+To use the Newton-Raphson method, pass
+`calculation_method=CalculationMethod.newton_raphson`.
 ```
 
 ```{note}
@@ -318,8 +320,9 @@ The choice of algorithm depends on your specific requirements for (non)convergen
 and grid configuration: radial or meshed.
 Accuracy and convergence should be the first consideration, followed by speed.
 
-Hence if speed is not critical or is a small concern, we recommend using the default
-[Newton-Raphson](../algorithms/pf-algorithms.md#newton-raphson-power-flow) method for its robustness across all
+Hence if speed is not critical or is a small concern, we recommend using the
+Newton-Raphson method
+(`calculation_method=CalculationMethod.newton_raphson`) for its robustness across all
 scenarios.
 If the scenarios are mainly timeseries, you can try
 [Iterative current](../algorithms/pf-algorithms.md#iterative-current-power-flow)
