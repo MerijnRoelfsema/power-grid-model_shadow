@@ -624,7 +624,8 @@ class PowerGridModel:
                 is iterative.
             calculation_method (an enumeration or string): The calculation method to use.
 
-                - newton_raphson: Use Newton-Raphson iterative method (default).
+                - newton_raphson: Use Newton-Raphson iterative method.
+                - iterative_current: Use iterative current method (default).
                 - linear: Use linear method.
             update_data (dict, list of dict, optional):
                 None: Calculate power flow once with the current model attributes.
