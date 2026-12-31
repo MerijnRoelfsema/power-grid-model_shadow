@@ -1,0 +1,60 @@
+# Documentation pipeline: start a run for a branch from the Actions tab (Run workflow).
+# It does the same as `make trigger-branch`: the branch is compared with the latest release
+# and the pipeline opens a pull request against that branch.
+#
+# Put this file in .github/workflows/ on the default branch, and set these repository variables
+# (Settings > Secrets and variables > Actions > Variables):
+#   DOC_PIPELINE_ROLE_ARN           stack output GitHubActionsRoleArn
+#   DOC_PIPELINE_STATE_MACHINE_ARN  stack output StateMachineArn
+#   DOC_PIPELINE_REGION             region of the stack
+# No AWS key is stored in GitHub: the job asks AWS for short-lived credentials (OIDC).
+
+name: Documentation pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.DOC_PIPELINE_ROLE_ARN }}
+          aws-region: ${{ vars.DOC_PIPELINE_REGION }}
+
+      - name: Start the documentation pipeline
+        env:
+          STATE_MACHINE_ARN: ${{ vars.DOC_PIPELINE_STATE_MACHINE_ARN }}
+        # The branch name comes from the environment, never from an expression pasted into the script.
+        run: |
+          if [ "$GITHUB_REF_TYPE" != "branch" ]; then
+            echo "::error::Choose a branch, not a tag."
+            exit 1
+          fi
+          repo="${GITHUB_REPOSITORY#*/}"
+          input=$(jq -n \
+            --arg owner "$GITHUB_REPOSITORY_OWNER" \
+            --arg repo "$repo" \
+            --arg branch "$GITHUB_REF_NAME" \
+            '{
+              owner: $owner,
+              repo: $repo,
+              tag: $branch,
+              release_name: $branch,
+              release_notes: "Manually triggered pipeline run.",
+              release_url: "https://github.com/\($owner)/\($repo)/tree/\($branch)",
+              branch_run: true,
+              run_label: $branch,
+              base_branch: $branch
+            }')
+          name="$(printf '%.69s' "readme-$repo-$GITHUB_REF_NAME" | tr -c 'a-zA-Z0-9_.-' '-')-$(date +%s)"
+          aws stepfunctions start-execution \
+            --state-machine-arn "$STATE_MACHINE_ARN" \
+            --name "$name" \
+            --input "$input" \
+            --no-cli-pager
+          echo "Run started. The pull request appears on this repository when it is done."
