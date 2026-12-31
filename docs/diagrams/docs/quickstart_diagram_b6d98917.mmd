@@ -1,8 +1,0 @@
-graph LR
-    A[Component Arrays]:::secondary --> B[Input Dataset]
-    B --> C[Validate Input Data]:::accent
-    C -->|valid| D[PowerGridModel]:::primary
-    C -->|errors| E[Validation Errors]
-    D --> F[Calculate Power Flow]:::primary
-    F --> G[Output Dataset]:::secondary
-    G --> H[Node and Line Results]

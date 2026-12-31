@@ -1,0 +1,20 @@
+graph LR
+    A[Node array]
+    B[Line array]
+    C[Source array]
+    D[Load array]
+    E[Input dataset]:::secondary
+    F[Validate input data]:::accent
+    G[PowerGridModel]:::primary
+    H[calculate_power_flow]
+    I[Node results]:::secondary
+    J[Line results]:::secondary
+    A --> E
+    B --> E
+    C --> E
+    D --> E
+    E --> F
+    F -->|valid| G
+    G --> H
+    H --> I
+    H --> J
