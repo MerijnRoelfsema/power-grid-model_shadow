@@ -36,17 +36,29 @@ The function should be imported and called by a user by running following comman
 self_test()
 ```
 
-<!-- pipeline-diagram: b6d98917 -->
+<!-- pipeline-diagram: 7a06061b -->
 
 ```{mermaid}
 graph LR
-    A[Component Arrays]:::secondary --> B[Input Dataset]
-    B --> C[Validate Input Data]:::accent
-    C -->|valid| D[PowerGridModel]:::primary
-    C -->|errors| E[Validation Errors]
-    D --> F[Calculate Power Flow]:::primary
-    F --> G[Output Dataset]:::secondary
-    G --> H[Node and Line Results]
+    A[Node array]
+    B[Line array]
+    C[Source array]
+    D[Load array]
+    E[Input dataset]:::secondary
+    F[Validate input data]:::accent
+    G[PowerGridModel]:::primary
+    H[calculate_power_flow]
+    I[Node results]:::secondary
+    J[Line results]:::secondary
+    A --> E
+    B --> E
+    C --> E
+    D --> E
+    E --> F
+    F -->|valid| G
+    G --> H
+    H --> I
+    H --> J
 ```
 
 ## Input Data
